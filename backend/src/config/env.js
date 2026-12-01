@@ -8,6 +8,8 @@ const env = {
   // vários domínios separados por vírgula (ex.: https://app.netlify.app,http://localhost:5173)
   corsOrigin: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map((o) => o.trim()).filter(Boolean),
   databaseSsl: process.env.DATABASE_SSL === 'true',
+  // schema do Postgres onde ficam as tabelas (ex.: ti_hospitalar). Vazio = padrão (public).
+  databaseSchema: /^[a-z_][a-z0-9_]*$/i.test(process.env.DATABASE_SCHEMA || '') ? process.env.DATABASE_SCHEMA : '',
 };
 
 for (const k of ['databaseUrl', 'jwtSecret']) {

@@ -11,6 +11,11 @@ const pool = new Pool({
   options: '-c timezone=America/Sao_Paulo',
 });
 
+// Usa um schema próprio quando o banco é compartilhado com outro sistema (ex.: Supabase)
+if (env.databaseSchema) {
+  pool.on('connect', (client) => client.query(`SET search_path TO ${env.databaseSchema}, public`));
+}
+
 const query = (text, params) => pool.query(text, params);
 
 // Executa fn(client) dentro de uma transação
